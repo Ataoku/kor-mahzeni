@@ -1,0 +1,26 @@
+name: Web
+on:
+  push:
+    paths: [kaynak.zip, .github/workflows/web.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: web
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q kaynak.zip -d kaynak
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: kaynak/www
+      - uses: actions/deploy-pages@v4
+        id: yayin
