@@ -1,0 +1,42 @@
+name: APK
+on:
+  push:
+    paths: [kaynak.zip, .github/workflows/apk.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q kaynak.zip -d kaynak
+      - name: APK üret
+        run: bash kaynak/yap.sh
+        env:
+          IMZA: ${{ secrets.IMZA }}
+          SURUM: ${{ github.run_number }}
+      - name: Sanal telefonu hazırla
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Sanal telefonda dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash kaynak/dene.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deneme
+          path: kaynak/cikti
+      - name: Yayınla
+        run: gh release create "v1.${{ github.run_number }}" kaynak/cikti/KorMahzeni.apk --title "Kor Mahzeni 1.${{ github.run_number }}" --notes "KorMahzeni.apk dosyasını indir ve telefonunda aç."
+        env:
+          GH_TOKEN: ${{ github.token }}
