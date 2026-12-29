@@ -1,0 +1,72 @@
+name: Deney
+# Geçici: sanal telefonun neden donduğunu bulmak için. Hiçbir şey yayınlamaz.
+on:
+  push:
+    paths: [.github/workflows/deney.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deney:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: eski, surum: eski, bekle: 0, ram: 2048M, cekirdek: 2 }
+          - { ad: eski-tekrar, surum: eski, bekle: 0, ram: 2048M, cekirdek: 2 }
+          - { ad: yeni, surum: yeni, bekle: 0, ram: 2048M, cekirdek: 2 }
+          - { ad: yeni-beklemeli, surum: yeni, bekle: 90, ram: 2048M, cekirdek: 2 }
+          - { ad: yeni-guclu, surum: yeni, bekle: 0, ram: 4096M, cekirdek: 4 }
+    name: ${{ matrix.ad }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q kaynak.zip -d kaynak
+      - name: APK hazırla
+        run: |
+          if [ "${{ matrix.surum }}" = eski ]; then
+            curl -fsSL -o oyun.apk "https://github.com/${{ github.repository }}/releases/download/v1.2/KorMahzeni.apk"
+          else
+            bash kaynak/yap.sh && cp kaynak/cikti/KorMahzeni.apk oyun.apk
+          fi
+          ls -l oyun.apk; nproc; free -m
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          mkdir -p cikti
+          cat > deney.sh <<'SON'
+          P=io.github.kormahzeni
+          adb logcat > cikti/tam.txt 2>&1 &
+          sleep "$1"
+          adb install -r oyun.apk
+          adb shell am start -W -n $P/.MainActivity | grep TotalTime
+          kotu=0
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            sleep 5
+            if timeout 10 adb shell "cut -d' ' -f1-3 /proc/loadavg; grep MemAvailable /proc/meminfo; pidof $P" > cikti/d.txt 2>&1; then echo "$i: $(tr '\n' ' ' < cikti/d.txt)"; else echo "$i: YANIT YOK"; kotu=1; fi
+            echo "   emulator: $(ps -eo pcpu,rss,etimes,comm --sort=-pcpu | grep -i qemu | head -1)"
+          done
+          timeout 40 adb exec-out screencap -p > cikti/ekran.png || kotu=1
+          grep -iE 'Fatal signal|FATAL EXCEPTION|Uncaught' cikti/tam.txt | cut -c1-220 | tail -8
+          [ $kotu = 0 ] && echo "SONUC: SAGLAM" || { echo "SONUC: DONDU"; exit 1; }
+          SON
+        env:
+          IMZA: ${{ secrets.IMZA }}
+          SURUM: 5
+      - name: Dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          ram-size: ${{ matrix.ram }}
+          cores: ${{ matrix.cekirdek }}
+          script: bash deney.sh ${{ matrix.bekle }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deney-${{ matrix.ad }}
+          path: cikti
