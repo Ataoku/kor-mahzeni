@@ -14,15 +14,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ad: 1-hepsi-eski, eskiler: "style.css index.html resim.js cerceve.js ses.js ui.js core.js sprites.js sw.js" }
-          - { ad: 2-hepsi-yeni, eskiler: "" }
-          - { ad: 3-css-eski, eskiler: "style.css" }
-          - { ad: 4-resim-eski, eskiler: "resim.js" }
-          - { ad: 5-ses-eski, eskiler: "ses.js" }
-          - { ad: 6-yalniz-css-yeni, eskiler: "index.html resim.js cerceve.js ses.js ui.js core.js sprites.js sw.js" }
-          - { ad: 7-yalniz-resim-yeni, eskiler: "style.css index.html cerceve.js ses.js ui.js core.js sprites.js sw.js" }
-          - { ad: 8-karesiz, eskiler: "", kural: "s/const ask = () => {/const ask = () => { return;/" }
-          - { ad: 9-css-resim-ses-eski, eskiler: "style.css resim.js ses.js" }
+          - { ad: a-kan-yok, ek: "#kan { display: none !important; }" }
+          - { ad: b-cerceve-yok, ek: "*, *::before, *::after { border-image: none !important; }" }
+          - { ad: c-doku-yok, ek: "*, *::before, *::after { background-image: none !important; }" }
+          - { ad: d-filtre-yok, ek: "*, *::before, *::after { filter: none !important; }" }
+          - { ad: e-golge-yok, ek: "*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }" }
+          - { ad: f-bar-tuvali-yok, ek: "#hpFlow, #lightFlow { display: none !important; }" }
+          - { ad: g-kesik-kose-yok, ek: "*, *::before, *::after { clip-path: none !important; }" }
+          - { ad: h-hepsi-yok, ek: "#kan { display: none !important; } *, *::before, *::after { border-image: none !important; background-image: none !important; filter: none !important; box-shadow: none !important; text-shadow: none !important; clip-path: none !important; }" }
+          - { ad: j-cerceve-ve-kose-yok, ek: "*, *::before, *::after { border-image: none !important; clip-path: none !important; }" }
+          - { ad: i-menu-dokusu-yok, ek: "#overlay, #overlay.solid { background: #14101c !important; }" }
     name: ${{ matrix.ad }}
     steps:
       - uses: actions/checkout@v4
@@ -30,9 +31,7 @@ jobs:
       - run: unzip -q kaynak.zip -d kaynak
       - name: APK hazırla
         run: |
-          git show ddab666:kaynak.zip > eski.zip && unzip -q eski.zip -d eski
-          for d in $ESKILER; do cp "eski/www/$d" "kaynak/www/$d"; echo "eski: $d"; done
-          if [ -n "$KURAL" ]; then sed -i "$KURAL" kaynak/www/ui.js; grep -c 'const ask = () => { return;' kaynak/www/ui.js; fi
+          printf '\n%s\n' "$EK" >> kaynak/www/style.css; tail -2 kaynak/www/style.css
           bash kaynak/yap.sh > /dev/null && cp kaynak/cikti/KorMahzeni.apk oyun.apk
           ls -l oyun.apk; nproc; free -m
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -58,8 +57,7 @@ jobs:
         env:
           IMZA: ${{ secrets.IMZA }}
           SURUM: 5
-          ESKILER: ${{ matrix.eskiler }}
-          KURAL: ${{ matrix.kural }}
+          EK: ${{ matrix.ek }}
       - name: Dene
         uses: reactivecircus/android-emulator-runner@v2
         with:
