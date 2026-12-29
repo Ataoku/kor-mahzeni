@@ -14,22 +14,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ad: eski, surum: eski, bekle: 0, ram: 2048M, cekirdek: 2 }
-          - { ad: eski-tekrar, surum: eski, bekle: 0, ram: 2048M, cekirdek: 2 }
-          - { ad: yeni, surum: yeni, bekle: 0, ram: 2048M, cekirdek: 2 }
-          - { ad: yeni-beklemeli, surum: yeni, bekle: 90, ram: 2048M, cekirdek: 2 }
-          - { ad: yeni-guclu, surum: yeni, bekle: 0, ram: 4096M, cekirdek: 4 }
+          - { ad: 1-hepsi-eski, eskiler: "style.css index.html resim.js cerceve.js ses.js ui.js core.js sprites.js sw.js" }
+          - { ad: 2-hepsi-yeni, eskiler: "" }
+          - { ad: 3-css-eski, eskiler: "style.css" }
+          - { ad: 4-resim-eski, eskiler: "resim.js" }
+          - { ad: 5-ses-eski, eskiler: "ses.js" }
+          - { ad: 6-yalniz-css-yeni, eskiler: "index.html resim.js cerceve.js ses.js ui.js core.js sprites.js sw.js" }
+          - { ad: 7-yalniz-resim-yeni, eskiler: "style.css index.html cerceve.js ses.js ui.js core.js sprites.js sw.js" }
+          - { ad: 8-karesiz, eskiler: "", kural: "s/const ask = () => {/const ask = () => { return;/" }
+          - { ad: 9-css-resim-ses-eski, eskiler: "style.css resim.js ses.js" }
     name: ${{ matrix.ad }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - run: unzip -q kaynak.zip -d kaynak
       - name: APK hazırla
         run: |
-          if [ "${{ matrix.surum }}" = eski ]; then
-            curl -fsSL -o oyun.apk "https://github.com/${{ github.repository }}/releases/download/v1.2/KorMahzeni.apk"
-          else
-            bash kaynak/yap.sh && cp kaynak/cikti/KorMahzeni.apk oyun.apk
-          fi
+          git show ddab666:kaynak.zip > eski.zip && unzip -q eski.zip -d eski
+          for d in $ESKILER; do cp "eski/www/$d" "kaynak/www/$d"; echo "eski: $d"; done
+          if [ -n "$KURAL" ]; then sed -i "$KURAL" kaynak/www/ui.js; grep -c 'const ask = () => { return;' kaynak/www/ui.js; fi
+          bash kaynak/yap.sh > /dev/null && cp kaynak/cikti/KorMahzeni.apk oyun.apk
           ls -l oyun.apk; nproc; free -m
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -54,6 +58,8 @@ jobs:
         env:
           IMZA: ${{ secrets.IMZA }}
           SURUM: 5
+          ESKILER: ${{ matrix.eskiler }}
+          KURAL: ${{ matrix.kural }}
       - name: Dene
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -62,9 +68,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          ram-size: ${{ matrix.ram }}
-          cores: ${{ matrix.cekirdek }}
-          script: bash deney.sh ${{ matrix.bekle }}
+          script: bash deney.sh 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
