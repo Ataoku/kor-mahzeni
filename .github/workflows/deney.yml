@@ -14,16 +14,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ad: a-kan-yok, ek: "#kan { display: none !important; }" }
-          - { ad: b-cerceve-yok, ek: "*, *::before, *::after { border-image: none !important; }" }
-          - { ad: c-doku-yok, ek: "*, *::before, *::after { background-image: none !important; }" }
-          - { ad: d-filtre-yok, ek: "*, *::before, *::after { filter: none !important; }" }
-          - { ad: e-golge-yok, ek: "*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }" }
-          - { ad: f-bar-tuvali-yok, ek: "#hpFlow, #lightFlow { display: none !important; }" }
-          - { ad: g-kesik-kose-yok, ek: "*, *::before, *::after { clip-path: none !important; }" }
-          - { ad: h-hepsi-yok, ek: "#kan { display: none !important; } *, *::before, *::after { border-image: none !important; background-image: none !important; filter: none !important; box-shadow: none !important; text-shadow: none !important; clip-path: none !important; }" }
-          - { ad: j-cerceve-ve-kose-yok, ek: "*, *::before, *::after { border-image: none !important; clip-path: none !important; }" }
-          - { ad: i-menu-dokusu-yok, ek: "#overlay, #overlay.solid { background: #14101c !important; }" }
+          - { ad: 1-arka-gizli-1, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; }" }
+          - { ad: 1-arka-gizli-2, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; }" }
+          - { ad: 2-yalniz-duvar-1, ek: "#overlay.solid { background: var(--duvar) 0 0 / 120px 64px !important; }" }
+          - { ad: 2-yalniz-duvar-2, ek: "#overlay.solid { background: var(--duvar) 0 0 / 120px 64px !important; }" }
+          - { ad: 3-isik-duvar-1, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
+          - { ad: 3-isik-duvar-2, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
+          - { ad: 4-isik-karartma-1, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), linear-gradient(#0a071066, #0a0710b3), #1d1626 !important; }" }
+          - { ad: 4-isik-karartma-2, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), linear-gradient(#0a071066, #0a0710b3), #1d1626 !important; }" }
+          - { ad: 5-gizli-golge-1, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; }" }
+          - { ad: 5-gizli-golge-2, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; }" }
+          - { ad: 5-gizli-golge-3, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; }" }
+          - { ad: 6-gizli-golge-isik-duvar-1, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; } #overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
+          - { ad: 6-gizli-golge-isik-duvar-2, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; } #overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
+          - { ad: 6-gizli-golge-isik-duvar-3, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; } #overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
     name: ${{ matrix.ad }}
     steps:
       - uses: actions/checkout@v4
