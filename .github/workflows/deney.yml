@@ -14,20 +14,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ad: 1-arka-gizli-1, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; }" }
-          - { ad: 1-arka-gizli-2, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; }" }
-          - { ad: 2-yalniz-duvar-1, ek: "#overlay.solid { background: var(--duvar) 0 0 / 120px 64px !important; }" }
-          - { ad: 2-yalniz-duvar-2, ek: "#overlay.solid { background: var(--duvar) 0 0 / 120px 64px !important; }" }
-          - { ad: 3-isik-duvar-1, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
-          - { ad: 3-isik-duvar-2, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
-          - { ad: 4-isik-karartma-1, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), linear-gradient(#0a071066, #0a0710b3), #1d1626 !important; }" }
-          - { ad: 4-isik-karartma-2, ek: "#overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), linear-gradient(#0a071066, #0a0710b3), #1d1626 !important; }" }
-          - { ad: 5-gizli-golge-1, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; }" }
-          - { ad: 5-gizli-golge-2, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; }" }
-          - { ad: 5-gizli-golge-3, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; }" }
-          - { ad: 6-gizli-golge-isik-duvar-1, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; } #overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
-          - { ad: 6-gizli-golge-isik-duvar-2, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; } #overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
-          - { ad: 6-gizli-golge-isik-duvar-3, ek: "#app:has(> #overlay.solid) > :not(#overlay) { visibility: hidden !important; } .btn, .btn.main, h2, .hp span, #belt b, #emberBtn strong { text-shadow: 0 2px 0 #000a !important; } #hud::after, #belt::before { box-shadow: 0 2px 0 #0008 !important; } .trio img, .tiles img, .card img, #belt img { filter: none !important; } #overlay.solid { background: radial-gradient(130% 55% at 50% 106%, #c8501fcc 0, #6e2a1fb3 28%, #1a122400 70%), var(--duvar) 0 0 / 120px 64px !important; }" }
+          - { ad: api34-ayni-1, api: 34, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api34-ayni-2, api: 34, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api34-swangle-1, api: 34, gpu: swangle_indirect, ek: "" }
+          - { ad: api34-swangle-2, api: 34, gpu: swangle_indirect, ek: "" }
+          - { ad: api34-guest-1, api: 34, gpu: guest, ek: "" }
+          - { ad: api34-guest-2, api: 34, gpu: guest, ek: "" }
+          - { ad: api29-1, api: 29, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api29-2, api: 29, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api31-1, api: 31, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api31-2, api: 31, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api33-1, api: 33, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api33-2, api: 33, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api35-1, api: 35, gpu: swiftshader_indirect, ek: "" }
+          - { ad: api35-2, api: 35, gpu: swiftshader_indirect, ek: "" }
     name: ${{ matrix.ad }}
     steps:
       - uses: actions/checkout@v4
@@ -51,11 +51,13 @@ jobs:
           kotu=0
           for i in 1 2 3 4 5 6 7 8 9 10; do
             sleep 5
-            if timeout 10 adb shell "cut -d' ' -f1-3 /proc/loadavg; grep MemAvailable /proc/meminfo; pidof $P" > cikti/d.txt 2>&1; then echo "$i: $(tr '\n' ' ' < cikti/d.txt)"; else echo "$i: YANIT YOK"; kotu=1; fi
+            if timeout 10 adb shell "cut -d' ' -f1-3 /proc/loadavg; grep MemAvailable /proc/meminfo; pidof $P" > cikti/d.txt 2>&1; then echo "$i: $(tr '\n' ' ' < cikti/d.txt)"; else echo "$i: YANIT YOK"; kotu=1; Q=$(pgrep -f qemu-system | head -1); [ -n "$Q" ] && ps -L -o pcpu,stat,wchan:24,comm -p $Q --sort=-pcpu | head -9; fi
             echo "   emulator: $(ps -eo pcpu,rss,etimes,comm --sort=-pcpu | grep -i qemu | head -1)"
           done
           timeout 40 adb exec-out screencap -p > cikti/ekran.png || kotu=1
           grep -iE 'Fatal signal|FATAL EXCEPTION|Uncaught' cikti/tam.txt | cut -c1-220 | tail -8
+          adb shell dumpsys package com.google.android.webview 2>/dev/null | grep -m1 versionName || true
+          free -m | head -2; sudo dmesg | grep -viE 'audit|veth|docker' | tail -8
           [ $kotu = 0 ] && echo "SONUC: SAGLAM" || { echo "SONUC: DONDU"; exit 1; }
           SON
         env:
@@ -65,11 +67,12 @@ jobs:
       - name: Dene
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: bash deney.sh 0
       - uses: actions/upload-artifact@v4
         if: always()
